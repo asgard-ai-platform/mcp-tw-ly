@@ -1,0 +1,51 @@
+"""Legislator MCP tools."""
+
+from typing import Optional
+
+from pydantic import Field
+
+from app import mcp
+from services import get_lyv2_client
+from sources import SourceAPIError
+
+
+@mcp.tool()
+def list_legislators(
+    term: Optional[int] = Field(default=None, description="Filter by legislative term (屆)") ,
+    party: Optional[str] = Field(default=None, description="Filter by party name (黨籍)"),
+    constituency: Optional[str] = Field(default=None, description="Filter by constituency name (選區名稱)"),
+    legislator_history_id: Optional[int] = Field(
+        default=None,
+        description="Filter by historical legislator ID (歷屆立法委員編號)",
+    ),
+    name: Optional[str] = Field(default=None, description="Filter by legislator name (委員姓名)"),
+    page: int = Field(default=1, ge=1, description="Page number"),
+    limit: int = Field(default=20, ge=1, le=100, description="Items per page"),
+) -> dict:
+    """List legislators from LY API v2 with optional filters."""
+    params = {
+        "page": page,
+        "limit": limit,
+    }
+    if term is not None:
+        params["屆"] = term
+    if party:
+        params["黨籍"] = party
+    if constituency:
+        params["選區名稱"] = constituency
+    if legislator_history_id is not None:
+        params["歷屆立法委員編號"] = legislator_history_id
+    if name:
+        params["委員姓名"] = name
+
+    client = get_lyv2_client()
+
+    try:
+        return client.list_legislators(params=params)
+    except SourceAPIError as exc:
+        return {
+            "error": True,
+            "status_code": exc.status_code,
+            "endpoint": exc.endpoint,
+            "message": exc.message,
+        }
