@@ -1,12 +1,10 @@
 {
   "mcpServers": {
-    "{service}": {
-      "command": "python",
-      "args": ["mcp_server.py"],
+    "mcp-tw-ly": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_server.py"],
       "cwd": "${PWD}",
       "env": {
-        "PYTHONPATH": "${PWD}",
-        "SERVICE_API_TOKEN": "${SERVICE_API_TOKEN}"
       }
     }
   }
