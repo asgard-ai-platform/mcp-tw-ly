@@ -49,3 +49,22 @@ def list_legislators(
             "endpoint": exc.endpoint,
             "message": exc.message,
         }
+
+
+@mcp.tool()
+def get_legislator(
+    term: int = Field(description="Legislative term (屆)"),
+    name: str = Field(description="Legislator name (委員姓名)"),
+) -> dict:
+    """Get a single legislator by term and name."""
+    client = get_lyv2_client()
+
+    try:
+        return client.get_legislator(term=term, name=name)
+    except SourceAPIError as exc:
+        return {
+            "error": True,
+            "status_code": exc.status_code,
+            "endpoint": exc.endpoint,
+            "message": exc.message,
+        }
