@@ -171,3 +171,65 @@ def get_legislator_propose_bills(
             "endpoint": exc.endpoint,
             "message": exc.message,
         }
+
+
+@mcp.tool()
+def get_legislator_cosign_bills(
+    term: int = Field(description="Legislative term (屆)"),
+    name: str = Field(description="Legislator name (委員姓名)"),
+    page: int = Field(default=1, ge=1, description="Page number"),
+    limit: int = Field(default=20, ge=1, le=100, description="Items per page"),
+    bill_term: Optional[int] = Field(default=None, description="Filter by bill term (屆)"),
+    session: Optional[int] = Field(default=None, description="Filter by legislative session (會期)"),
+    bill_category: Optional[str] = Field(default=None, description="Filter by bill category (議案類別)"),
+    bill_status: Optional[str] = Field(default=None, description="Filter by bill status (議案狀態)"),
+    meeting_code: Optional[str] = Field(default=None, description="Filter by meeting code (會議代碼)"),
+    proposal_source: Optional[str] = Field(default=None, description="Filter by proposal source (提案來源)"),
+    bill_no: Optional[str] = Field(default=None, description="Filter by bill number (議案編號)"),
+    proposal_no: Optional[str] = Field(default=None, description="Filter by proposal number (提案編號)"),
+    serial_no: Optional[str] = Field(default=None, description="Filter by serial number (字號)"),
+    law_id: Optional[str] = Field(default=None, description="Filter by related law ID (法律編號)"),
+    proposal_date: Optional[str] = Field(
+        default=None,
+        description="Filter by proposal date in YYYY-MM-DD format (提案日期)",
+    ),
+) -> dict:
+    """Get bills co-signed by a legislator."""
+    params = {
+        "page": page,
+        "limit": limit,
+    }
+    if bill_term is not None:
+        params["屆"] = bill_term
+    if session is not None:
+        params["會期"] = session
+    if bill_category:
+        params["議案類別"] = bill_category
+    if bill_status:
+        params["議案狀態"] = bill_status
+    if meeting_code:
+        params["會議代碼"] = meeting_code
+    if proposal_source:
+        params["提案來源"] = proposal_source
+    if bill_no:
+        params["議案編號"] = bill_no
+    if proposal_no:
+        params["提案編號"] = proposal_no
+    if serial_no:
+        params["字號"] = serial_no
+    if law_id:
+        params["法律編號"] = law_id
+    if proposal_date:
+        params["提案日期"] = proposal_date
+
+    client = get_lyv2_client()
+
+    try:
+        return client.get_legislator_cosign_bills(term=term, name=name, params=params)
+    except SourceAPIError as exc:
+        return {
+            "error": True,
+            "status_code": exc.status_code,
+            "endpoint": exc.endpoint,
+            "message": exc.message,
+        }
