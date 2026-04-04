@@ -233,3 +233,38 @@ def get_legislator_cosign_bills(
             "endpoint": exc.endpoint,
             "message": exc.message,
         }
+
+
+@mcp.tool()
+def get_legislator_interpellations(
+    term: int = Field(description="Legislative term (屆)"),
+    name: str = Field(description="Legislator name (委員姓名)"),
+    page: int = Field(default=1, ge=1, description="Page number"),
+    limit: int = Field(default=20, ge=1, le=100, description="Items per page"),
+    interpellator: Optional[str] = Field(default=None, description="Filter by interpellator name (質詢委員)"),
+    session: Optional[int] = Field(default=None, description="Filter by legislative session (會期)"),
+    meeting_code: Optional[str] = Field(default=None, description="Filter by meeting code (會議代碼)"),
+) -> dict:
+    """Get interpellations where the legislator is the interpellator."""
+    params = {
+        "page": page,
+        "limit": limit,
+    }
+    if interpellator:
+        params["質詢委員"] = interpellator
+    if session is not None:
+        params["會期"] = session
+    if meeting_code:
+        params["會議代碼"] = meeting_code
+
+    client = get_lyv2_client()
+
+    try:
+        return client.get_legislator_interpellations(term=term, name=name, params=params)
+    except SourceAPIError as exc:
+        return {
+            "error": True,
+            "status_code": exc.status_code,
+            "endpoint": exc.endpoint,
+            "message": exc.message,
+        }
