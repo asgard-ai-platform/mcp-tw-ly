@@ -14,6 +14,7 @@ class LyV2Client(HttpSource):
     LEGISLATORS_PATH = "/legislators"
     BILLS_PATH = "/bills"
     MEETS_PATH = "/meets"
+    INTERPELLATIONS_PATH = "/interpellations"
 
     def __init__(
         self,
@@ -115,6 +116,17 @@ class LyV2Client(HttpSource):
             f"{self.MEETS_PATH}/{{id}}/interpellations",
             params=params,
             path_params={"id": meet_id},
+        )
+
+    def list_interpellations(self, params: dict[str, Any] | None = None) -> dict:
+        """Fetch interpellation list with optional filters."""
+        return self.get(self.INTERPELLATIONS_PATH, params=params)
+
+    def get_interpellation(self, interpellation_id: str) -> dict:
+        """Fetch one interpellation by interpellation ID."""
+        return self.get(
+            f"{self.INTERPELLATIONS_PATH}/{{id}}",
+            path_params={"id": interpellation_id},
         )
 
     def get_legislator(self, term: int, name: str) -> dict:

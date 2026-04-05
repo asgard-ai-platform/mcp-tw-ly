@@ -16,6 +16,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Import tool modules to trigger @mcp.tool() registration
 import tools.bill as bill  # noqa: F401
+import tools.interpellation as interpellation  # noqa: F401
 import tools.legislator as legislator  # noqa: F401
 import tools.meet as meet  # noqa: F401
 
@@ -48,6 +49,7 @@ def run_test(label: str, fn, **kwargs):
 
 def main():
     sample_bill_no = "202110200590000"
+    sample_interpellation_id = "11-1-1-1"
     sample_meet_id = "院會-11-5-5"
 
     # Verify tool count
@@ -76,6 +78,8 @@ def main():
     run_test("get_meet_ivods", meet.get_meet_ivods, meet_id=sample_meet_id, limit=5)
     run_test("get_meet_bills", meet.get_meet_bills, meet_id=sample_meet_id, limit=5)
     run_test("get_meet_interpellations", meet.get_meet_interpellations, meet_id=sample_meet_id, limit=5)
+    run_test("list_interpellations", interpellation.list_interpellations, term=11, limit=5)
+    run_test("get_interpellation", interpellation.get_interpellation, interpellation_id=sample_interpellation_id)
 
     print(f"\n{'#'*60}")
     print("TEST SUMMARY")

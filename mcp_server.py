@@ -6,6 +6,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 # Import tool modules to trigger @mcp.tool() decorator registration.
 import tools.bill  # noqa: F401
+import tools.interpellation  # noqa: F401
 import tools.legislator  # noqa: F401
 import tools.meet  # noqa: F401
 
