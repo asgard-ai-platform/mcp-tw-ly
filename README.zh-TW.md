@@ -25,6 +25,11 @@
 | `get_bill_related_bills` | 查詢議案相關議案 |
 | `get_bill_doc_html` | 查詢議案文件 HTML 內容 |
 | `get_bill_meets` | 查詢議案相關會議 |
+| `list_meets` | 列出會議，支援會議欄位過濾 |
+| `get_meet` | 依會議代碼查詢單一會議資料 |
+| `get_meet_ivods` | 查詢會議相關 IVOD |
+| `get_meet_bills` | 查詢會議內議案 |
+| `get_meet_interpellations` | 查詢會議內質詢 |
 
 ## 快速開始
 
@@ -64,7 +69,8 @@ mcp-tw-ly/
 ├── services/
 │   └── container.py         # 依賴注入 / 客戶端工廠
 └── tools/
-  ├── bill.py              # 議案相關 MCP 工具
+    ├── bill.py              # 議案相關 MCP 工具
+    ├── meet.py              # 會議相關 MCP 工具
     └── legislator.py        # 立委相關 MCP 工具
 ```
 

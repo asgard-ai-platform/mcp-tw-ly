@@ -25,6 +25,11 @@ MCP server for querying Taiwan's Legislative Yuan (立法院) public data via th
 | `get_bill_related_bills` | Get bills related to a bill |
 | `get_bill_doc_html` | Get HTML document entries for a bill |
 | `get_bill_meets` | Get meetings related to a bill |
+| `list_meets` | List meetings with optional filters |
+| `get_meet` | Get a single meeting by meeting code |
+| `get_meet_ivods` | Get IVOD entries related to a meeting |
+| `get_meet_bills` | Get bills related to a meeting |
+| `get_meet_interpellations` | Get interpellations related to a meeting |
 
 ## Quick Start
 
@@ -64,7 +69,8 @@ mcp-tw-ly/
 ├── services/
 │   └── container.py         # Dependency injection / client factory
 └── tools/
-  ├── bill.py              # Bill MCP tools
+    ├── bill.py              # Bill MCP tools
+    ├── meet.py              # Meet MCP tools
     └── legislator.py        # Legislator MCP tools
 ```
 

@@ -13,6 +13,7 @@ class LyV2Client(HttpSource):
     DEFAULT_API_HOST = "https://v2.ly.govapi.tw"
     LEGISLATORS_PATH = "/legislators"
     BILLS_PATH = "/bills"
+    MEETS_PATH = "/meets"
 
     def __init__(
         self,
@@ -67,6 +68,53 @@ class LyV2Client(HttpSource):
             f"{self.BILLS_PATH}/{{billNo}}/meets",
             params=params,
             path_params={"billNo": bill_no},
+        )
+
+    def list_meets(self, params: dict[str, Any] | None = None) -> dict:
+        """Fetch meeting list with optional filters."""
+        return self.get(self.MEETS_PATH, params=params)
+
+    def get_meet(self, meet_id: str) -> dict:
+        """Fetch one meeting by meeting code."""
+        return self.get(
+            f"{self.MEETS_PATH}/{{id}}",
+            path_params={"id": meet_id},
+        )
+
+    def get_meet_ivods(
+        self,
+        meet_id: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict:
+        """Fetch IVODs related to the meeting."""
+        return self.get(
+            f"{self.MEETS_PATH}/{{id}}/ivods",
+            params=params,
+            path_params={"id": meet_id},
+        )
+
+    def get_meet_bills(
+        self,
+        meet_id: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict:
+        """Fetch bills related to the meeting."""
+        return self.get(
+            f"{self.MEETS_PATH}/{{id}}/bills",
+            params=params,
+            path_params={"id": meet_id},
+        )
+
+    def get_meet_interpellations(
+        self,
+        meet_id: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict:
+        """Fetch interpellations related to the meeting."""
+        return self.get(
+            f"{self.MEETS_PATH}/{{id}}/interpellations",
+            params=params,
+            path_params={"id": meet_id},
         )
 
     def get_legislator(self, term: int, name: str) -> dict:
