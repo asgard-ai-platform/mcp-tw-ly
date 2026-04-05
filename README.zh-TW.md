@@ -30,6 +30,8 @@
 | `get_meet_ivods` | 查詢會議相關 IVOD |
 | `get_meet_bills` | 查詢會議內議案 |
 | `get_meet_interpellations` | 查詢會議內質詢 |
+| `list_interpellations` | 列出質詢，支援質詢欄位過濾 |
+| `get_interpellation` | 依質詢編號查詢單一質詢資料 |
 
 ## 快速開始
 
@@ -70,6 +72,7 @@ mcp-tw-ly/
 │   └── container.py         # 依賴注入 / 客戶端工廠
 └── tools/
     ├── bill.py              # 議案相關 MCP 工具
+  ├── interpellation.py    # 質詢相關 MCP 工具
     ├── meet.py              # 會議相關 MCP 工具
     └── legislator.py        # 立委相關 MCP 工具
 ```

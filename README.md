@@ -30,6 +30,8 @@ MCP server for querying Taiwan's Legislative Yuan (立法院) public data via th
 | `get_meet_ivods` | Get IVOD entries related to a meeting |
 | `get_meet_bills` | Get bills related to a meeting |
 | `get_meet_interpellations` | Get interpellations related to a meeting |
+| `list_interpellations` | List interpellations with optional filters |
+| `get_interpellation` | Get a single interpellation by ID |
 
 ## Quick Start
 
@@ -70,6 +72,7 @@ mcp-tw-ly/
 │   └── container.py         # Dependency injection / client factory
 └── tools/
     ├── bill.py              # Bill MCP tools
+  ├── interpellation.py    # Interpellation MCP tools
     ├── meet.py              # Meet MCP tools
     └── legislator.py        # Legislator MCP tools
 ```
