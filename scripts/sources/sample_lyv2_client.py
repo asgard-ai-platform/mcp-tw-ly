@@ -6,6 +6,9 @@ Usage examples:
     python scripts/sources/sample_lyv2_client.py --bill-list --term 11 --limit 5
     python scripts/sources/sample_lyv2_client.py --bill-no 202110200590000
     python scripts/sources/sample_lyv2_client.py --bill-no 202110200590000 --bill-related
+    python scripts/sources/sample_lyv2_client.py --meet-list --term 11 --limit 5
+    python scripts/sources/sample_lyv2_client.py --meet-id 院會-11-5-5
+    python scripts/sources/sample_lyv2_client.py --meet-id 院會-11-5-5 --meet-ivods
 """
 
 from __future__ import annotations
@@ -34,6 +37,13 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--bill-related", action="store_true", help="Run get_bill_related_bills query")
     parser.add_argument("--bill-doc-html", action="store_true", help="Run get_bill_doc_html query")
     parser.add_argument("--bill-meets", action="store_true", help="Run get_bill_meets query")
+
+    # Meet options
+    parser.add_argument("--meet-list", action="store_true", help="Run list_meets query")
+    parser.add_argument("--meet-id", default=None, help="Meeting code (會議代碼)")
+    parser.add_argument("--meet-ivods", action="store_true", help="Run get_meet_ivods query")
+    parser.add_argument("--meet-bills", action="store_true", help="Run get_meet_bills query")
+    parser.add_argument("--meet-interpellations", action="store_true", help="Run get_meet_interpellations query")
     return parser.parse_args()
 
 
@@ -42,9 +52,41 @@ def main() -> int:
     client = LyV2Client(api_host=args.host)
 
     try:
+        meet_mode = any([args.meet_list, args.meet_id, args.meet_ivods, args.meet_bills, args.meet_interpellations])
         bill_mode = any([args.bill_list, args.bill_no, args.bill_related, args.bill_doc_html, args.bill_meets])
 
-        if bill_mode:
+        if meet_mode and bill_mode:
+            raise ValueError("Use either meet options or bill options in a single command")
+
+        if meet_mode:
+            if args.meet_list:
+                result = client.list_meets(params={"屆": args.term, "limit": args.limit})
+            elif args.meet_ivods:
+                if not args.meet_id:
+                    raise ValueError("--meet-id is required when --meet-ivods is provided")
+                result = client.get_meet_ivods(
+                    meet_id=args.meet_id,
+                    params={"屆": args.term, "limit": args.limit},
+                )
+            elif args.meet_bills:
+                if not args.meet_id:
+                    raise ValueError("--meet-id is required when --meet-bills is provided")
+                result = client.get_meet_bills(
+                    meet_id=args.meet_id,
+                    params={"屆": args.term, "limit": args.limit},
+                )
+            elif args.meet_interpellations:
+                if not args.meet_id:
+                    raise ValueError("--meet-id is required when --meet-interpellations is provided")
+                result = client.get_meet_interpellations(
+                    meet_id=args.meet_id,
+                    params={"屆": args.term, "limit": args.limit},
+                )
+            else:
+                if not args.meet_id:
+                    raise ValueError("--meet-id is required for meet detail query")
+                result = client.get_meet(meet_id=args.meet_id)
+        elif bill_mode:
             if args.bill_list:
                 result = client.list_bills(params={"屆": args.term, "limit": args.limit})
             elif args.bill_related:
