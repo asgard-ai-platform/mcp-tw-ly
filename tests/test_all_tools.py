@@ -15,6 +15,7 @@ import traceback
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Import tool modules to trigger @mcp.tool() registration
+import tools.bill as bill  # noqa: F401
 import tools.legislator as legislator  # noqa: F401
 
 from app import mcp
@@ -30,7 +31,7 @@ def run_test(label: str, fn, **kwargs):
     print(f"{'='*60}")
     try:
         result = fn(**kwargs)
-        print(f"  PASS")
+        print("  PASS")
         if isinstance(result, dict):
             for key, value in result.items():
                 preview = str(value)
@@ -45,6 +46,8 @@ def run_test(label: str, fn, **kwargs):
 
 
 def main():
+    sample_bill_no = "202110200590000"
+
     # Verify tool count
     tools_list = asyncio.run(mcp.list_tools())
     print(f"Registered tools: {len(tools_list)}")
@@ -52,7 +55,7 @@ def main():
         print(f"  - {tool.name}: {tool.description[:80] if tool.description else 'no description'}")
 
     print(f"\n{'#'*60}")
-    print(f"RUNNING E2E TESTS")
+    print("RUNNING E2E TESTS")
     print(f"{'#'*60}")
 
     run_test("list_legislators", legislator.list_legislators, term=11, limit=5)
@@ -61,9 +64,14 @@ def main():
     run_test("get_legislator_propose_bills", legislator.get_legislator_propose_bills, term=11, name="韓國瑜", limit=5)
     run_test("get_legislator_cosign_bills", legislator.get_legislator_cosign_bills, term=11, name="韓國瑜", limit=5)
     run_test("get_legislator_interpellations", legislator.get_legislator_interpellations, term=11, name="韓國瑜", limit=5)
+    run_test("list_bills", bill.list_bills, term=11, limit=5)
+    run_test("get_bill", bill.get_bill, bill_no=sample_bill_no)
+    run_test("get_bill_related_bills", bill.get_bill_related_bills, bill_no=sample_bill_no)
+    run_test("get_bill_doc_html", bill.get_bill_doc_html, bill_no=sample_bill_no)
+    run_test("get_bill_meets", bill.get_bill_meets, bill_no=sample_bill_no, limit=5)
 
     print(f"\n{'#'*60}")
-    print(f"TEST SUMMARY")
+    print("TEST SUMMARY")
     print(f"{'#'*60}")
 
     passed = sum(1 for status, _ in results if status == "PASS")

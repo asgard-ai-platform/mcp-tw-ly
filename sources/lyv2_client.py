@@ -12,6 +12,7 @@ class LyV2Client(HttpSource):
 
     DEFAULT_API_HOST = "https://v2.ly.govapi.tw"
     LEGISLATORS_PATH = "/legislators"
+    BILLS_PATH = "/bills"
 
     def __init__(
         self,
@@ -30,6 +31,43 @@ class LyV2Client(HttpSource):
     def list_legislators(self, params: dict[str, Any] | None = None) -> dict:
         """Fetch legislator list with optional filters."""
         return self.get(self.LEGISLATORS_PATH, params=params)
+
+    def list_bills(self, params: dict[str, Any] | None = None) -> dict:
+        """Fetch bill list with optional filters."""
+        return self.get(self.BILLS_PATH, params=params)
+
+    def get_bill(self, bill_no: str) -> dict:
+        """Fetch one bill by bill number."""
+        return self.get(
+            f"{self.BILLS_PATH}/{{billNo}}",
+            path_params={"billNo": bill_no},
+        )
+
+    def get_bill_related_bills(self, bill_no: str) -> dict:
+        """Fetch bills related to the given bill."""
+        return self.get(
+            f"{self.BILLS_PATH}/{{billNo}}/related_bills",
+            path_params={"billNo": bill_no},
+        )
+
+    def get_bill_doc_html(self, bill_no: str) -> dict:
+        """Fetch HTML document entries for the given bill."""
+        return self.get(
+            f"{self.BILLS_PATH}/{{billNo}}/doc_html",
+            path_params={"billNo": bill_no},
+        )
+
+    def get_bill_meets(
+        self,
+        bill_no: str,
+        params: dict[str, Any] | None = None,
+    ) -> dict:
+        """Fetch meetings related to the given bill."""
+        return self.get(
+            f"{self.BILLS_PATH}/{{billNo}}/meets",
+            params=params,
+            path_params={"billNo": bill_no},
+        )
 
     def get_legislator(self, term: int, name: str) -> dict:
         """Fetch one legislator by term and name."""
