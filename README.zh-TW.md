@@ -1,5 +1,13 @@
 # mcp-tw-ly
 
+[![PyPI version](https://img.shields.io/pypi/v/mcp-tw-ly)](https://pypi.org/project/mcp-tw-ly/)
+[![Python](https://img.shields.io/pypi/pyversions/mcp-tw-ly)](https://pypi.org/project/mcp-tw-ly/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
+[![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/stargazers)
+[![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/issues)
+[![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/commits/main)
+
 台灣立法院公開資訊查詢 MCP 伺服器，資料來源為 [立法院 API v2](https://v2.ly.govapi.tw)。基於 [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) 透過 stdio JSON-RPC 2.0 提供 AI 可呼叫工具。
 
 [English](README.md)
@@ -63,7 +71,7 @@ uv run mcp dev mcp_server.py
 
 ```
 mcp-tw-ly/
-├── app.py                   # MCPServer 單例
+├── app.py                   # FastMCP 單例
 ├── mcp_server.py            # 入口（stdio 傳輸）
 ├── sources/
 │   ├── http_source.py       # 基礎 HTTP 客戶端（含重試）
@@ -72,7 +80,7 @@ mcp-tw-ly/
 │   └── container.py         # 依賴注入 / 客戶端工廠
 └── tools/
     ├── bill.py              # 議案相關 MCP 工具
-  ├── interpellation.py    # 質詢相關 MCP 工具
+    ├── interpellation.py    # 質詢相關 MCP 工具
     ├── meet.py              # 會議相關 MCP 工具
     └── legislator.py        # 立委相關 MCP 工具
 ```
