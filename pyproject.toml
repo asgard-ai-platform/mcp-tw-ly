@@ -19,22 +19,8 @@ dependencies = [
     "mcp>=1.0.0",
 ]
 
-# ---------------------------------------------------------------------------
-# Connector-specific dependencies — uncomment what you need:
-# ---------------------------------------------------------------------------
-# RSS connector:
-#   "feedparser>=6.0.0",
-#
-# Scraper connector:
-#   "beautifulsoup4>=4.12.0",
-#
-# MQTT connector:
-#   "paho-mqtt>=2.0.0",
-# ---------------------------------------------------------------------------
-
 [project.scripts]
-# TODO: Replace {service} with your service name
-mcp-service = "mcp_server:main"
+mcp-tw-ly = "mcp_server:main"
 
 [dependency-groups]
 dev = [
@@ -42,5 +28,4 @@ dev = [
 ]
 
 [tool.hatch.build.targets.wheel]
-packages = ["config", "connectors", "auth", "tools"]
-sources = ["."]
+packages = ["sources", "services", "tools"]
