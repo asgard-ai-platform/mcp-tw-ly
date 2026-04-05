@@ -87,7 +87,19 @@ class HttpSource(BaseSource):
                         endpoint=final_path,
                     )
 
-                return response.json()
+                if not response.content:
+                    return {
+                        "content": "",
+                        "content_type": response.headers.get("Content-Type", ""),
+                    }
+
+                try:
+                    return response.json()
+                except requests.exceptions.JSONDecodeError:
+                    return {
+                        "content": response.text,
+                        "content_type": response.headers.get("Content-Type", ""),
+                    }
 
             except (requests.exceptions.Timeout, requests.exceptions.ConnectionError):
                 if attempt < request_retries - 1:

@@ -3,6 +3,9 @@
 Usage examples:
   python scripts/sources/sample_lyv2_client.py --list --term 11 --limit 5
   python scripts/sources/sample_lyv2_client.py --term 11 --name 韓國瑜
+    python scripts/sources/sample_lyv2_client.py --bill-list --term 11 --limit 5
+    python scripts/sources/sample_lyv2_client.py --bill-no 202110200590000
+    python scripts/sources/sample_lyv2_client.py --bill-no 202110200590000 --bill-related
 """
 
 from __future__ import annotations
@@ -16,10 +19,21 @@ from sources import LyV2Client, SourceAPIError
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Test LyV2Client against Legislative Yuan API v2")
     parser.add_argument("--host", default=LyV2Client.DEFAULT_API_HOST, help="API host URL")
+
+    # Shared query options
     parser.add_argument("--term", type=int, default=11, help="Legislative term")
+    parser.add_argument("--limit", type=int, default=5, help="Limit for list_legislators")
+
+    # Legislator options (backward compatible)
     parser.add_argument("--name", default=None, help="Legislator name for detail query")
     parser.add_argument("--list", action="store_true", help="Run list_legislators query")
-    parser.add_argument("--limit", type=int, default=5, help="Limit for list_legislators")
+
+    # Bill options
+    parser.add_argument("--bill-list", action="store_true", help="Run list_bills query")
+    parser.add_argument("--bill-no", default=None, help="Bill number (議案編號)")
+    parser.add_argument("--bill-related", action="store_true", help="Run get_bill_related_bills query")
+    parser.add_argument("--bill-doc-html", action="store_true", help="Run get_bill_doc_html query")
+    parser.add_argument("--bill-meets", action="store_true", help="Run get_bill_meets query")
     return parser.parse_args()
 
 
@@ -28,7 +42,31 @@ def main() -> int:
     client = LyV2Client(api_host=args.host)
 
     try:
-        if args.list:
+        bill_mode = any([args.bill_list, args.bill_no, args.bill_related, args.bill_doc_html, args.bill_meets])
+
+        if bill_mode:
+            if args.bill_list:
+                result = client.list_bills(params={"屆": args.term, "limit": args.limit})
+            elif args.bill_related:
+                if not args.bill_no:
+                    raise ValueError("--bill-no is required when --bill-related is provided")
+                result = client.get_bill_related_bills(bill_no=args.bill_no)
+            elif args.bill_doc_html:
+                if not args.bill_no:
+                    raise ValueError("--bill-no is required when --bill-doc-html is provided")
+                result = client.get_bill_doc_html(bill_no=args.bill_no)
+            elif args.bill_meets:
+                if not args.bill_no:
+                    raise ValueError("--bill-no is required when --bill-meets is provided")
+                result = client.get_bill_meets(
+                    bill_no=args.bill_no,
+                    params={"屆": args.term, "limit": args.limit},
+                )
+            else:
+                if not args.bill_no:
+                    raise ValueError("--bill-no is required for bill detail query")
+                result = client.get_bill(bill_no=args.bill_no)
+        elif args.list:
             result = client.list_legislators(params={"屆": args.term, "limit": args.limit})
         else:
             if not args.name:

@@ -20,6 +20,11 @@
 | `get_legislator_propose_bills` | 查詢立委提案議案 |
 | `get_legislator_cosign_bills` | 查詢立委連署議案 |
 | `get_legislator_interpellations` | 查詢立委質詢記錄 |
+| `list_bills` | 列出議案，支援議案欄位過濾 |
+| `get_bill` | 依議案編號查詢單一議案資料 |
+| `get_bill_related_bills` | 查詢議案相關議案 |
+| `get_bill_doc_html` | 查詢議案文件 HTML 內容 |
+| `get_bill_meets` | 查詢議案相關會議 |
 
 ## 快速開始
 
@@ -59,6 +64,7 @@ mcp-tw-ly/
 ├── services/
 │   └── container.py         # 依賴注入 / 客戶端工廠
 └── tools/
+  ├── bill.py              # 議案相關 MCP 工具
     └── legislator.py        # 立委相關 MCP 工具
 ```
 
