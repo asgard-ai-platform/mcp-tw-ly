@@ -2,7 +2,6 @@
 """E2E test runner for all MCP tools.
 
 Runs each tool with test parameters against the live API.
-Requires valid credentials in environment variables.
 
 Usage:
     python tests/test_all_tools.py
@@ -16,7 +15,7 @@ import traceback
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
 # Import tool modules to trigger @mcp.tool() registration
-import tools.sample_tools  # noqa: F401
+import tools.legislator as legislator  # noqa: F401
 
 from app import mcp
 
@@ -24,16 +23,10 @@ from app import mcp
 results = []
 
 
-def run_test(name: str, fn, **kwargs):
-    """Run a single tool test and record the result.
-
-    Args:
-        name: Display name for the test.
-        fn: Tool function to call.
-        **kwargs: Arguments to pass to the tool function.
-    """
+def run_test(label: str, fn, **kwargs):
+    """Run a single tool test and record the result."""
     print(f"\n{'='*60}")
-    print(f"TEST: {name}")
+    print(f"TEST: {label}")
     print(f"{'='*60}")
     try:
         result = fn(**kwargs)
@@ -44,11 +37,11 @@ def run_test(name: str, fn, **kwargs):
                 if len(preview) > 100:
                     preview = preview[:100] + "..."
                 print(f"    {key}: {preview}")
-        results.append(("PASS", name))
+        results.append(("PASS", label))
     except Exception as e:
         print(f"  FAIL: {e}")
         traceback.print_exc()
-        results.append(("FAIL", name))
+        results.append(("FAIL", label))
 
 
 def main():
@@ -62,22 +55,13 @@ def main():
     print(f"RUNNING E2E TESTS")
     print(f"{'#'*60}")
 
-    # =========================================================================
-    # TODO: Replace with your actual tool tests
-    # =========================================================================
+    run_test("list_legislators", legislator.list_legislators, term=11, limit=5)
+    run_test("get_legislator", legislator.get_legislator, term=11, name="韓國瑜")
+    run_test("get_legislator_meets", legislator.get_legislator_meets, term=11, name="韓國瑜", limit=5)
+    run_test("get_legislator_propose_bills", legislator.get_legislator_propose_bills, term=11, name="韓國瑜", limit=5)
+    run_test("get_legislator_cosign_bills", legislator.get_legislator_cosign_bills, term=11, name="韓國瑜", limit=5)
+    run_test("get_legislator_interpellations", legislator.get_legislator_interpellations, term=11, name="韓國瑜", limit=5)
 
-    # Test 1: get_item
-    # run_test("get_item", tools.sample_tools.get_item, item_id="test-123")
-
-    # Test 2: list_items
-    # run_test("list_items", tools.sample_tools.list_items, limit=5)
-
-    # Test 3: get_item_summary
-    # run_test("get_item_summary", tools.sample_tools.get_item_summary, days=7)
-
-    # =========================================================================
-    # Summary
-    # =========================================================================
     print(f"\n{'#'*60}")
     print(f"TEST SUMMARY")
     print(f"{'#'*60}")
