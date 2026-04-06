@@ -12,12 +12,29 @@ requires-python = ">=3.10"
 authors = [
     {name = "Asgard AI Platform", email = "dev@asgard.ai"},
 ]
+keywords = ["mcp", "mcp-server", "taiwan", "legislative-yuan", "ai-tools", "open-data"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Software Development :: Libraries",
+]
 
 # Base dependencies (always required)
 dependencies = [
     "requests>=2.31.0",
     "mcp>=1.0.0",
 ]
+
+[project.urls]
+Homepage = "https://github.com/asgard-ai-platform/mcp-tw-ly"
+Repository = "https://github.com/asgard-ai-platform/mcp-tw-ly"
+Issues = "https://github.com/asgard-ai-platform/mcp-tw-ly/issues"
 
 [project.scripts]
 mcp-tw-ly = "mcp_server:main"
@@ -29,3 +46,7 @@ dev = [
 
 [tool.hatch.build.targets.wheel]
 packages = ["sources", "services", "tools"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"app.py" = "app.py"
+"mcp_server.py" = "mcp_server.py"
