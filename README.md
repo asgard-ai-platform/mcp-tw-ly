@@ -1,24 +1,80 @@
-# mcp-tw-ly
+# MCP Taiwan Legislative Yuan
 
 [![PyPI version](https://img.shields.io/pypi/v/mcp-tw-ly)](https://pypi.org/project/mcp-tw-ly/)
-[![Python](https://img.shields.io/pypi/pyversions/mcp-tw-ly)](https://pypi.org/project/mcp-tw-ly/)
+[![Python versions](https://img.shields.io/pypi/pyversions/mcp-tw-ly)](https://pypi.org/project/mcp-tw-ly/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
-[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![GitHub stars](https://img.shields.io/github/stars/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/stargazers)
 [![GitHub issues](https://img.shields.io/github/issues/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/issues)
 [![GitHub last commit](https://img.shields.io/github/last-commit/asgard-ai-platform/mcp-tw-ly)](https://github.com/asgard-ai-platform/mcp-tw-ly/commits/main)
-
-MCP server for querying Taiwan's Legislative Yuan (立法院) public data via the [Legislative Yuan API v2](https://v2.ly.govapi.tw). Built on [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) over stdio JSON-RPC 2.0.
+[![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 
 [繁體中文](README.zh-TW.md)
 
-## Features
+MCP server for querying Taiwan's Legislative Yuan (立法院) public data via the [Legislative Yuan API v2](https://v2.ly.govapi.tw). Built on [Model Context Protocol (MCP)](https://modelcontextprotocol.io/) over stdio JSON-RPC 2.0.
+
+## What This Does
 
 - **No authentication required** — public API, no API keys needed
 - **`@mcp.tool()` decorator** — Pydantic-typed tool registration
 - **Claude Code integration** — `.mcp.json` auto-discovery + `CLAUDE.md`
+- Optional environment variables: `LYV2_API_HOST` (API host, defaults to `https://v2.ly.govapi.tw`), `LYV2_RETRIES` (default 3) and `LYV2_TIMEOUT` (seconds, default 60)
 
-## Available Tools
+## Quick Start
+
+### Install
+
+```bash
+pip install mcp-tw-ly
+```
+
+From source (contributors):
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-tw-ly.git
+cd mcp-tw-ly
+uv run python mcp_server.py
+
+# Interactive dev/test (MCP Inspector)
+uv run mcp dev mcp_server.py
+```
+
+### Use with Claude Code
+
+```bash
+claude mcp add --transport stdio mcp-tw-ly -- mcp-tw-ly
+```
+
+Or, from a local clone, the `.mcp.json` already included in this repo is auto-discovered:
+
+```json
+{
+  "mcpServers": {
+    "mcp-tw-ly": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_server.py"],
+      "cwd": "/path/to/mcp-tw-ly"
+    }
+  }
+}
+```
+
+### Use with Claude Desktop
+
+Add to your `claude_desktop_config.json`:
+
+```json
+{
+  "mcpServers": {
+    "mcp-tw-ly": {
+      "command": "mcp-tw-ly"
+    }
+  }
+}
+```
+
+No API key is required.
+
+## Tools (18)
 
 | Tool | Description |
 |------|-------------|
@@ -140,32 +196,6 @@ get_legislator(
 **Result:** `SUCCESS` — 蘇巧慧，女，民主進步黨，新北市第 5 選舉區。學歷：美國賓州大學法律碩士、台大法律系司法組。經歷：第九屆、第十屆立法委員，現任第 11 屆第 5 會期內政委員會委員。
 
 ---
-
-## Quick Start
-
-```bash
-# Run server
-uv run python mcp_server.py
-
-# Interactive dev/test (MCP Inspector)
-uv run mcp dev mcp_server.py
-```
-
-### Claude Code Integration
-
-Add to your Claude Code config via `.mcp.json` (already included in this repo):
-
-```json
-{
-  "mcpServers": {
-    "mcp-tw-ly": {
-      "command": "uv",
-      "args": ["run", "python", "mcp_server.py"],
-      "cwd": "/path/to/mcp-tw-ly"
-    }
-  }
-}
-```
 
 ## Project Structure
 
