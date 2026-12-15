@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mcp-tw-ly"
-version = "0.1.0"
+version = "0.1.1"
 description = "MCP Server for Legislative Yuan information in Taiwan — AI-callable tools via Model Context Protocol"
 readme = "README.md"
 license = {text = "MIT"}
@@ -28,7 +28,7 @@ classifiers = [
 # Base dependencies (always required)
 dependencies = [
     "requests>=2.31.0",
-    "mcp>=1.0.0",
+    "mcp>=1.0.0,<2",
 ]
 
 [project.urls]
@@ -41,7 +41,7 @@ mcp-tw-ly = "mcp_server:main"
 
 [dependency-groups]
 dev = [
-    "mcp[cli]>=1.0.0",
+    "mcp[cli]>=1.0.0,<2",
 ]
 
 [tool.hatch.build.targets.wheel]
