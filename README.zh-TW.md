@@ -17,8 +17,64 @@
 - **無需認證** — 公開 API，不需要 API Key
 - **`@mcp.tool()` 裝飾器** — Pydantic 型別化工具註冊
 - **Claude Code 整合** — `.mcp.json` 自動發現 + `CLAUDE.md`
+- 選用環境變數：`LYV2_API_HOST`（API 主機，預設 `https://v2.ly.govapi.tw`）、`LYV2_RETRIES`（重試次數，預設 3）與 `LYV2_TIMEOUT`（逾時秒數，預設 60）
 
-## 可用工具
+## 快速開始
+
+### 安裝
+
+```bash
+pip install mcp-tw-ly
+```
+
+從原始碼安裝（貢獻者）：
+
+```bash
+git clone https://github.com/asgard-ai-platform/mcp-tw-ly.git
+cd mcp-tw-ly
+uv run python mcp_server.py
+
+# Interactive dev/test (MCP Inspector)
+uv run mcp dev mcp_server.py
+```
+
+### 搭配 Claude Code
+
+```bash
+claude mcp add --transport stdio mcp-tw-ly -- mcp-tw-ly
+```
+
+或是從本地 clone 執行，本 repo 內附的 `.mcp.json` 會被自動偵測：
+
+```json
+{
+  "mcpServers": {
+    "mcp-tw-ly": {
+      "command": "uv",
+      "args": ["run", "python", "mcp_server.py"],
+      "cwd": "/path/to/mcp-tw-ly"
+    }
+  }
+}
+```
+
+### 搭配 Claude Desktop
+
+加入 `claude_desktop_config.json`：
+
+```json
+{
+  "mcpServers": {
+    "mcp-tw-ly": {
+      "command": "mcp-tw-ly"
+    }
+  }
+}
+```
+
+不需要 API 金鑰。
+
+## 工具（18）
 
 | 工具 | 說明 |
 |------|------|
@@ -140,32 +196,6 @@ get_legislator(
 **結果：** `SUCCESS` — 蘇巧慧，女，民主進步黨，新北市第 5 選舉區。學歷：美國賓州大學法律碩士、台大法律系司法組。經歷：第九屆、第十屆立法委員，現任第 11 屆第 5 會期內政委員會委員。
 
 ---
-
-## 快速開始
-
-```bash
-# 啟動伺服器
-uv run python mcp_server.py
-
-# 互動式開發／測試（MCP Inspector）
-uv run mcp dev mcp_server.py
-```
-
-### Claude Code 整合
-
-透過 `.mcp.json` 加入 Claude Code（本 Repo 已附）：
-
-```json
-{
-  "mcpServers": {
-    "mcp-tw-ly": {
-      "command": "uv",
-      "args": ["run", "python", "mcp_server.py"],
-      "cwd": "/path/to/mcp-tw-ly"
-    }
-  }
-}
-```
 
 ## 專案結構
 
